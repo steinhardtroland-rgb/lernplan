@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2747d6">
+<title>Mein Lernplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, kurz, für eine Schülerin am Handy
+   IDEA: eine Seite aus dem Hausübungsheft mit Textmarker
+   PICTURE: der große Countdown zur nächsten Prüfung
+   COLOUR and TYPE: Füllerblau, Textmarker-Gelb, Rotstift; Fredoka + Nunito
+   LAYOUT: eine Spalte – Countdown, heute lernen, morgen in der Schule, mitnehmen, alle Prüfungen */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#141a33,#eef1ff);--soft:light-dark(#545a6b,#b8bfdc);
+ --blue:light-dark(#2747d6,#8ea1ff);--grid:light-dark(#e3e9ff,#1a2350);--mark:#ffe14d;--markInk:#2a2300;
+ --red:light-dark(#d62f2a,#ff8a80);--card:light-dark(#f6f8ff,#151d42);--line:light-dark(#d6dcf2,#2a3566)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:22px;margin:28px 0 10px}
+.top{background:#2747d6;color:#fff;border-radius:22px;padding:22px 22px 20px;box-shadow:0 10px 0 -4px #1b2a7a}
+.top .hi{font-size:15px;color:#d8e0ff}
+.top .lab{font-size:18px;font-weight:800;margin-top:6px}
+.count{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}
+.count b{font-family:Fredoka,sans-serif;font-size:clamp(72px,24vw,112px);line-height:.95;color:var(--mark)}
+.count span{font-family:Fredoka,sans-serif;font-size:24px}
+.top .what{font-size:16px;color:#eef1ff}
+.top .stoff{display:inline-block;margin-top:8px;background:var(--mark);color:var(--markInk);font-weight:800;border-radius:8px;padding:2px 10px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item input{width:28px;height:28px;margin:0;accent-color:var(--blue);flex:none}
+.item label{cursor:pointer;flex:1}
+.item small{display:block;color:var(--soft);font-size:14px}
+.item.done label{text-decoration:line-through;color:var(--soft)}
+.empty{padding:14px 0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:600;font-size:15px}
+.bring{background:var(--mark);color:var(--markInk);border-radius:16px;padding:14px 16px;font-weight:600}
+.bring+.bring{margin-top:8px}
+.bring small{display:block;font-weight:400}
+.ex{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex .d{font-family:Fredoka,sans-serif;font-size:20px;color:var(--blue);white-space:nowrap}
+.ex.sa .d{color:var(--red)}
+.ex .n{font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+.free{margin-top:10px;font-size:15px;color:var(--soft)}
+footer{margin-top:26px;font-size:13px;color:var(--soft);text-align:center}
+input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style></head><body>
+<main>
+ <section class="top" id="top" aria-live="polite"><div class="hi">Lade deinen Lernplan …</div></section>
+
+ <h2>Heute lerne ich</h2>
+ <div class="card" id="today"></div>
+
+ <h2 id="tmH">Morgen in der Schule</h2>
+ <div class="card" id="tomorrow"></div>
+
+ <h2>Mitnehmen und Abgeben</h2>
+ <div id="bring"></div>
+
+ <h2>Alle Prüfungen</h2>
+ <div class="card" id="exams"></div>
+ <div class="free" id="free"></div>
+
+ <footer id="foot">Dein Lernplan von Jarvis</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const day=s=>new Date(s+'T00:00:00');
+const short=s=>{const x=day(s);return x.getDate()+'.'+(x.getMonth()+1)+'.'};
+const wd=s=>WD[day(s).getDay()];
+const today=new Date();today.setHours(0,0,0,0);const T=iso(today);
+const diff=s=>Math.round((day(s)-today)/864e5);
+let done={};try{done=JSON.parse(localStorage.getItem('jarvis-handy')||'{}')}catch(_){}
+const save=()=>{try{localStorage.setItem('jarvis-handy',JSON.stringify(done))}catch(_){}};
+
+const render=D=>{
+ const next=D.exams.filter(e=>e.d>=T).sort((a,b)=>a.d<b.d?-1:1);
+ const n=next[0];
+ if(n){const k=diff(n.d);
+  $('top').innerHTML=`<div class="hi">Hallo! Heute ist ${esc(WD[today.getDay()])}, der ${esc(short(T))}</div><div class="lab">Nächste Prüfung</div>
+  <div class="count">${k===0?'<b>heute</b>':`<b>${k}</b><span>${k===1?'Tag':'Tage'}</span>`}</div>
+  <div class="what">${esc(n.sub)} – ${esc(n.kind)} am ${esc(wd(n.d))}, ${esc(short(n.d))}</div>
+  ${n.stoff?`<span class="stoff">Stoff: ${esc(n.stoff)}</span>`:'<span class="stoff">Stoff mit Mama oder Papa klären</span>'}`;
+ } else $('top').innerHTML='<div class="lab">Gerade ist keine Prüfung eingetragen.</div>';
+
+ const fr=(D.free||[]).find(f=>T>=f.a&&T<=f.b);
+ const todays=D.plan.map((p,i)=>({...p,k:p.d+'|'+p.text})).filter(p=>p.d===T);
+ if(todays.length){
+  $('today').innerHTML=todays.map((p,i)=>`<div class="item${done[p.k]?' done':''}"><input type="checkbox" id="t${i}" data-k="${esc(p.k)}"${done[p.k]?' checked':''}><label for="t${i}">${esc(p.text)}<small>${esc(p.goal)}</small></label></div>`).join('');
+ } else {
+  const up=D.plan.filter(p=>p.d>T).sort((a,b)=>a.d<b.d?-1:1);
+  const nd=up[0]&&up[0].d;
+  $('today').innerHTML=`<div class="empty">${fr?esc(fr.t)+' – heute ist lernfrei.':'Heute ist lernfrei.'}${nd?` Nächste Lerneinheit: <b>${esc(wd(nd))}, ${esc(short(nd))}</b> – ${esc(up.filter(p=>p.d===nd).map(p=>p.text).join(' · '))}`:''}</div>`;
+ }
+
+ const sd=Object.keys(D.days||{}).sort().find(d=>d>T);
+ if(sd){$('tmH').textContent=diff(sd)===1?'Morgen in der Schule':`${wd(sd)}, ${short(sd)} in der Schule`;
+  $('tomorrow').innerHTML='<div class="chips">'+D.days[sd].map(s=>`<span class="chip">${esc(s)}</span>`).join('')+'</div>';}
+ else{$('tmH').hidden=true;$('tomorrow').hidden=true}
+
+ const br=(D.bring||[]).filter(b=>b.d>=T&&diff(b.d)<=7);
+ $('bring').innerHTML=br.length?br.map(b=>`<div class="bring">${esc(b.text)}<small>${esc(b.sub)} · ${esc(wd(b.d))}, ${esc(short(b.d))}</small></div>`).join(''):'<div class="card"><div class="empty">Diese Woche ist nichts Besonderes mitzunehmen.</div></div>';
+
+ $('exams').innerHTML=next.length?next.map(e=>{const k=diff(e.d);return `<div class="ex${e.kind==='Schularbeit'?' sa':''}"><div class="d">${esc(short(e.d))}</div><div><b>${esc(e.sub)}</b><br><span style="font-size:14px">${esc(e.kind)}</span></div><div class="n">${k===0?'heute':k===1?'morgen':'in '+k+' Tagen'}</div></div>`}).join(''):'<div class="empty">Keine Prüfungen eingetragen.</div>';
+ const fu=(D.free||[]).filter(f=>f.b>=T);
+ $('free').textContent=fu.length?'Frei: '+fu.map(f=>`${f.t} ${short(f.a)}–${short(f.b)}`).join(' · '):'';
+ $('foot').textContent='Stand '+short(D.stand)+day(D.stand).getFullYear()+' · wird jeden Sonntag aktualisiert';
+};
+
+$('today').addEventListener('change',ev=>{const k=ev.target.dataset.k;if(!k)return;done[k]=ev.target.checked;save();const it=ev.target.closest('.item');it.classList.toggle('done',ev.target.checked);if(ev.target.checked){it.classList.remove('pop');void it.offsetWidth;it.classList.add('pop')}});
+
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>{$('top').innerHTML='<div class="lab">Der Lernplan konnte gerade nicht geladen werden. Bitte später nochmal öffnen.</div>'});
+}
+</script>
+</body></html>
