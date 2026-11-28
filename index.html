@@ -55,6 +55,21 @@ h2{font-size:22px;margin:28px 0 10px}
 .due{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:1px 9px;margin-right:6px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .due.soon{background:var(--red);border-color:var(--red);color:#fff}
 .hwtxt{white-space:pre-line;overflow-wrap:anywhere}
+.dtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.dtabs button{font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.1;padding:4px 2px}
+.dtabs button small{display:block;font-weight:600;font-size:12px;color:var(--soft)}
+.dtabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.dtabs button[aria-selected=true] small{color:#dfe5ff}
+.dtabs button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.les{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.les:last-child{border-bottom:0}
+.les .tm{font-family:Fredoka,sans-serif;color:var(--blue);white-space:nowrap;font-size:15px;line-height:1.3}
+.les .tm span{display:block;color:var(--soft);font-size:13px}
+.les .rm{color:var(--soft);font-size:14px}
+.les.now{background:linear-gradient(90deg,var(--mark) 0 6px,transparent 6px);padding-left:12px;margin-left:-12px}
+.les.pause{opacity:.6}
+.les.off .sb{text-decoration:line-through}
+.flag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:0 8px;margin-left:6px;background:var(--red);color:#fff;vertical-align:1px}
 .free{margin-top:10px;font-size:15px;color:var(--soft)}
 footer{margin-top:26px;font-size:13px;color:var(--soft);text-align:center}
 input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
@@ -68,11 +83,13 @@ input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
  <h2>Hausübungen</h2>
  <div class="hw" id="hw"></div>
 
+ <h2>Stundenplan</h2>
+ <div class="dtabs" id="dtabs" role="tablist" aria-label="Schultag wählen"></div>
+ <div class="card" id="tt"></div>
+
  <h2>Heute lerne ich</h2>
  <div class="card" id="today"></div>
 
- <h2 id="tmH">Morgen in der Schule</h2>
- <div class="card" id="tomorrow"></div>
 
  <h2>Mitnehmen und Abgeben</h2>
  <div id="bring"></div>
@@ -120,10 +137,18 @@ const render=D=>{
   $('today').innerHTML=`<div class="empty">${fr?esc(fr.t)+' – heute ist lernfrei.':'Heute ist lernfrei.'}${nd?` Nächste Lerneinheit: <b>${esc(wd(nd))}, ${esc(short(nd))}</b> – ${esc(up.filter(p=>p.d===nd).map(p=>p.text).join(' · '))}`:''}</div>`;
  }
 
- const sd=Object.keys(D.days||{}).sort().find(d=>d>T);
- if(sd){$('tmH').textContent=diff(sd)===1?'Morgen in der Schule':`${wd(sd)}, ${short(sd)} in der Schule`;
-  $('tomorrow').innerHTML='<div class="chips">'+D.days[sd].map(s=>`<span class="chip">${esc(s)}</span>`).join('')+'</div>';}
- else{$('tmH').hidden=true;$('tomorrow').hidden=true}
+ const TT=(D.tt||[]).slice().sort((a,b)=>a.d<b.d?-1:1);
+ if(TT.length){
+  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  let sel=(TT.find(x=>x.d===T&&x.l.some(l=>l.b>hm))||TT.find(x=>x.d>T)||TT[TT.length-1]).d;
+  const drawTT=()=>{
+   $('dtabs').innerHTML=TT.map(x=>`<button type="button" role="tab" aria-selected="${x.d===sel}" data-d="${esc(x.d)}">${esc(wd(x.d).slice(0,2))}<small>${esc(short(x.d))}</small></button>`).join('');
+   const day1=TT.find(x=>x.d===sel);
+   $('tt').innerHTML=day1.l.map(l=>{const isNow=sel===T&&l.a<=hm&&hm<l.b;const p=l.s==='Mittagspause';return `<div class="les${isNow?' now':''}${p?' pause':''}${l.x==='entfällt'?' off':''}"><div class="tm">${esc(l.a)}<span>bis ${esc(l.b)}</span></div><div><b class="sb">${esc(l.s)}</b>${l.x?`<span class="flag">${esc(l.x)}</span>`:''}<div class="rm">${esc(l.r||'')}${isNow?' · jetzt':''}</div></div></div>`}).join('');
+  };
+  drawTT();
+  $('dtabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sel=b.dataset.d;drawTT();const nb=$('dtabs').querySelector(`[data-d="${sel}"]`);if(nb)nb.focus()});
+ } else {$('tt').innerHTML='<div class="empty">Kein Stundenplan eingetragen.</div>';$('dtabs').hidden=true}
 
  const br=(D.bring||[]).filter(b=>b.d>=T&&diff(b.d)<=7);
  $('bring').innerHTML=br.length?br.map(b=>`<div class="bring">${esc(b.text)}<small>${esc(b.sub)} · ${esc(wd(b.d))}, ${esc(short(b.d))}</small></div>`).join(''):'<div class="card"><div class="empty">Diese Woche ist nichts Besonderes mitzunehmen.</div></div>';
@@ -131,7 +156,7 @@ const render=D=>{
  $('exams').innerHTML=next.length?next.map(e=>{const k=diff(e.d);return `<div class="ex${e.kind==='Schularbeit'?' sa':''}"><div class="d">${esc(short(e.d))}</div><div><b>${esc(e.sub)}</b><br><span style="font-size:14px">${esc(e.kind)}</span></div><div class="n">${k===0?'heute':k===1?'morgen':'in '+k+' Tagen'}</div></div>`}).join(''):'<div class="empty">Keine Prüfungen eingetragen.</div>';
  const fu=(D.free||[]).filter(f=>f.b>=T);
  $('free').textContent=fu.length?'Frei: '+fu.map(f=>`${f.t} ${short(f.a)}–${short(f.b)}`).join(' · '):'';
- $('foot').textContent='Stand '+short(D.stand)+day(D.stand).getFullYear()+' · wird jeden Sonntag aktualisiert';
+ $('foot').textContent='Stand '+short(D.stand)+day(D.stand).getFullYear()+' · wird täglich um 14 Uhr aktualisiert';
 };
 
 const onCheck=ev=>{const k=ev.target.dataset.k;if(!k)return;done[k]=ev.target.checked;save();const it=ev.target.closest('.item');it.classList.toggle('done',ev.target.checked);if(ev.target.checked){it.classList.remove('pop');void it.offsetWidth;it.classList.add('pop')}};

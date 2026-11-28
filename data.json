@@ -1,5 +1,6 @@
 {
   "stand": "2026-11-28",
+  "hw": [],
   "exams": [
     {
       "d": "2026-11-30",
@@ -36,6 +37,229 @@
       "sub": "Mathematik",
       "kind": "Schularbeit",
       "stoff": ""
+    }
+  ],
+  "tt": [
+    {
+      "d": "2026-11-30",
+      "l": [
+        {
+          "a": "08:00",
+          "b": "09:45",
+          "s": "Bewegung und Sport",
+          "r": "Turnsaal LSO1",
+          "x": ""
+        },
+        {
+          "a": "09:55",
+          "b": "10:45",
+          "s": "Geschichte",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "11:00",
+          "b": "11:50",
+          "s": "Biologie",
+          "r": "Biologiesaal",
+          "x": ""
+        },
+        {
+          "a": "11:55",
+          "b": "13:40",
+          "s": "Deutsch",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "14:30",
+          "b": "16:15",
+          "s": "Forscherlabor",
+          "r": "Chemiesaal",
+          "x": ""
+        }
+      ]
+    },
+    {
+      "d": "2026-12-01",
+      "l": [
+        {
+          "a": "08:00",
+          "b": "08:50",
+          "s": "Musik",
+          "r": "Musiksaal",
+          "x": ""
+        },
+        {
+          "a": "08:55",
+          "b": "09:45",
+          "s": "Mathematik",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "09:55",
+          "b": "10:45",
+          "s": "Digitale Grundbildung",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "11:00",
+          "b": "11:50",
+          "s": "Englisch",
+          "r": "115R",
+          "x": ""
+        },
+        {
+          "a": "11:55",
+          "b": "12:45",
+          "s": "Geografie",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "12:50",
+          "b": "13:40",
+          "s": "Geschichte",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "13:40",
+          "b": "14:30",
+          "s": "Mittagspause",
+          "r": "Pausenhalle",
+          "x": ""
+        },
+        {
+          "a": "14:30",
+          "b": "16:15",
+          "s": "Kunst und Gestaltung",
+          "r": "201R",
+          "x": ""
+        }
+      ]
+    },
+    {
+      "d": "2026-12-02",
+      "l": [
+        {
+          "a": "08:00",
+          "b": "09:45",
+          "s": "Bewegung und Sport",
+          "r": "Turnsaal LSO1",
+          "x": ""
+        },
+        {
+          "a": "09:55",
+          "b": "10:45",
+          "s": "Deutsch",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "11:00",
+          "b": "11:50",
+          "s": "Mathematik",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "11:55",
+          "b": "12:45",
+          "s": "Physik",
+          "r": "Physiksaal",
+          "x": ""
+        },
+        {
+          "a": "12:50",
+          "b": "13:40",
+          "s": "Religion",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "14:30",
+          "b": "16:15",
+          "s": "Technik und Design",
+          "r": "Werkraum 1",
+          "x": ""
+        }
+      ]
+    },
+    {
+      "d": "2026-12-03",
+      "l": [
+        {
+          "a": "08:00",
+          "b": "08:50",
+          "s": "Biologie",
+          "r": "Biologiesaal",
+          "x": ""
+        },
+        {
+          "a": "08:55",
+          "b": "09:45",
+          "s": "Mathematik",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "09:55",
+          "b": "10:45",
+          "s": "Deutsch",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "11:00",
+          "b": "12:45",
+          "s": "Englisch",
+          "r": "114R",
+          "x": ""
+        },
+        {
+          "a": "12:50",
+          "b": "13:40",
+          "s": "Religion",
+          "r": "201R",
+          "x": ""
+        }
+      ]
+    },
+    {
+      "d": "2026-12-04",
+      "l": [
+        {
+          "a": "08:00",
+          "b": "08:50",
+          "s": "Mathematik",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "08:55",
+          "b": "09:45",
+          "s": "Geografie",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "09:55",
+          "b": "10:45",
+          "s": "Englisch",
+          "r": "116R",
+          "x": ""
+        },
+        {
+          "a": "11:00",
+          "b": "11:50",
+          "s": "Musik",
+          "r": "Musiksaal",
+          "x": "geändert"
+        }
+      ]
     }
   ],
   "plan": [
@@ -183,45 +407,5 @@
       "b": "2027-01-06",
       "t": "Weihnachtsferien"
     }
-  ],
-  "days": {
-    "2026-11-30": [
-      "Bewegung und Sport",
-      "Geschichte",
-      "Biologie",
-      "Deutsch",
-      "Forscherlabor"
-    ],
-    "2026-12-01": [
-      "Musik",
-      "Mathematik",
-      "Digitale Grundbildung",
-      "Englisch",
-      "Geografie",
-      "Geschichte",
-      "Kunst und Gestaltung"
-    ],
-    "2026-12-02": [
-      "Bewegung und Sport",
-      "Deutsch",
-      "Mathematik",
-      "Physik",
-      "Religion",
-      "Technik und Design"
-    ],
-    "2026-12-03": [
-      "Biologie",
-      "Mathematik",
-      "Deutsch",
-      "Englisch",
-      "Religion"
-    ],
-    "2026-12-04": [
-      "Mathematik",
-      "Geografie",
-      "Englisch",
-      "Musik (geändert)"
-    ]
-  },
-  "hw": []
+  ]
 }
