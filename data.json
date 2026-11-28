@@ -1,52 +1,227 @@
 {
   "stand": "2026-11-27",
   "exams": [
-    {"d": "2026-11-30", "sub": "Geschichte", "kind": "LZK", "stoff": "Hochkulturen & Ägypten"},
-    {"d": "2026-12-11", "sub": "Geografie", "kind": "Test", "stoff": ""},
-    {"d": "2027-01-15", "sub": "Englisch", "kind": "Schularbeit", "stoff": ""},
-    {"d": "2027-01-18", "sub": "Biologie", "kind": "Test", "stoff": ""},
-    {"d": "2027-01-27", "sub": "Deutsch", "kind": "Schularbeit", "stoff": ""},
-    {"d": "2027-02-02", "sub": "Mathematik", "kind": "Schularbeit", "stoff": ""}
+    {
+      "d": "2026-11-30",
+      "sub": "Geschichte",
+      "kind": "LZK",
+      "stoff": "Hochkulturen & Ägypten"
+    },
+    {
+      "d": "2026-12-11",
+      "sub": "Geografie",
+      "kind": "Test",
+      "stoff": ""
+    },
+    {
+      "d": "2027-01-15",
+      "sub": "Englisch",
+      "kind": "Schularbeit",
+      "stoff": ""
+    },
+    {
+      "d": "2027-01-18",
+      "sub": "Biologie",
+      "kind": "Test",
+      "stoff": ""
+    },
+    {
+      "d": "2027-01-27",
+      "sub": "Deutsch",
+      "kind": "Schularbeit",
+      "stoff": ""
+    },
+    {
+      "d": "2027-02-02",
+      "sub": "Mathematik",
+      "kind": "Schularbeit",
+      "stoff": ""
+    }
   ],
   "plan": [
-    {"d": "2026-11-28", "goal": "Geschichte-LZK", "text": "Hochkulturen & Ägypten im Heft durchgehen und Begriffe erklären (25 min)"},
-    {"d": "2026-11-28", "goal": "Biologie", "text": "Blätter-Projekt fertig machen"},
-    {"d": "2026-11-29", "goal": "Geschichte-LZK", "text": "Kurze Abfrage mit Lernkarten (20 min)"},
-    {"d": "2026-12-02", "goal": "Geografie-Test", "text": "Stoff klären, Fotos machen, erste Einheit"},
-    {"d": "2026-12-05", "goal": "Geografie-Test", "text": "Zweite Einheit mit Übungsfragen"},
-    {"d": "2026-12-07", "goal": "Geografie-Test", "text": "Lernkarten"},
-    {"d": "2026-12-10", "goal": "Geografie-Test", "text": "Kurze Wiederholung, früh schlafen"},
-    {"d": "2027-01-02", "goal": "Englisch-Schularbeit", "text": "Vokabeln wiederholen (20 min)"},
-    {"d": "2027-01-07", "goal": "Englisch-Schularbeit", "text": "Grammatik vom Schularbeitsstoff"},
-    {"d": "2027-01-09", "goal": "Englisch-Schularbeit", "text": "Probeschularbeit"},
-    {"d": "2027-01-09", "goal": "Physik-Experiment", "text": "Experiment aussuchen und Ablauf üben (15 min)"},
-    {"d": "2027-01-11", "goal": "Englisch-Schularbeit", "text": "Fehler aus der Probeschularbeit üben"},
-    {"d": "2027-01-14", "goal": "Englisch-Schularbeit", "text": "Kurze Vokabelrunde"},
-    {"d": "2027-01-16", "goal": "Biologie-Test", "text": "Stoff mit Lernkarten durchgehen"},
-    {"d": "2027-01-17", "goal": "Biologie-Test", "text": "Quiz zur Wiederholung"},
-    {"d": "2027-01-20", "goal": "Deutsch-Schularbeit", "text": "Textsorte klären, Beispiel lesen"},
-    {"d": "2027-01-23", "goal": "Deutsch-Schularbeit", "text": "Probe-Text schreiben"},
-    {"d": "2027-01-25", "goal": "Deutsch-Schularbeit", "text": "Rechtschreibung und Fehler aus dem Probe-Text"},
-    {"d": "2027-01-26", "goal": "Deutsch-Schularbeit", "text": "Kurze Wiederholung"},
-    {"d": "2027-01-28", "goal": "Mathematik-Schularbeit", "text": "Stoff-Überblick, schwierigste Aufgabentypen"},
-    {"d": "2027-01-30", "goal": "Mathematik-Schularbeit", "text": "Probeschularbeit mit Punkten"},
-    {"d": "2027-01-31", "goal": "Mathematik-Schularbeit", "text": "Fehler aus der Probe nachrechnen"},
-    {"d": "2027-02-01", "goal": "Mathematik-Schularbeit", "text": "Drei Aufgaben zum Aufwärmen"}
+    {
+      "d": "2026-11-28",
+      "goal": "Geschichte-LZK",
+      "text": "Hochkulturen & Ägypten im Heft durchgehen und Begriffe erklären (25 min)"
+    },
+    {
+      "d": "2026-11-28",
+      "goal": "Biologie",
+      "text": "Blätter-Projekt fertig machen"
+    },
+    {
+      "d": "2026-11-29",
+      "goal": "Geschichte-LZK",
+      "text": "Kurze Abfrage mit Lernkarten (20 min)"
+    },
+    {
+      "d": "2026-12-02",
+      "goal": "Geografie-Test",
+      "text": "Stoff klären, Fotos machen, erste Einheit"
+    },
+    {
+      "d": "2026-12-05",
+      "goal": "Geografie-Test",
+      "text": "Zweite Einheit mit Übungsfragen"
+    },
+    {
+      "d": "2026-12-07",
+      "goal": "Geografie-Test",
+      "text": "Lernkarten"
+    },
+    {
+      "d": "2026-12-10",
+      "goal": "Geografie-Test",
+      "text": "Kurze Wiederholung, früh schlafen"
+    },
+    {
+      "d": "2027-01-02",
+      "goal": "Englisch-Schularbeit",
+      "text": "Vokabeln wiederholen (20 min)"
+    },
+    {
+      "d": "2027-01-07",
+      "goal": "Englisch-Schularbeit",
+      "text": "Grammatik vom Schularbeitsstoff"
+    },
+    {
+      "d": "2027-01-09",
+      "goal": "Englisch-Schularbeit",
+      "text": "Probeschularbeit"
+    },
+    {
+      "d": "2027-01-09",
+      "goal": "Physik-Experiment",
+      "text": "Experiment aussuchen und Ablauf üben (15 min)"
+    },
+    {
+      "d": "2027-01-11",
+      "goal": "Englisch-Schularbeit",
+      "text": "Fehler aus der Probeschularbeit üben"
+    },
+    {
+      "d": "2027-01-14",
+      "goal": "Englisch-Schularbeit",
+      "text": "Kurze Vokabelrunde"
+    },
+    {
+      "d": "2027-01-16",
+      "goal": "Biologie-Test",
+      "text": "Stoff mit Lernkarten durchgehen"
+    },
+    {
+      "d": "2027-01-17",
+      "goal": "Biologie-Test",
+      "text": "Quiz zur Wiederholung"
+    },
+    {
+      "d": "2027-01-20",
+      "goal": "Deutsch-Schularbeit",
+      "text": "Textsorte klären, Beispiel lesen"
+    },
+    {
+      "d": "2027-01-23",
+      "goal": "Deutsch-Schularbeit",
+      "text": "Probe-Text schreiben"
+    },
+    {
+      "d": "2027-01-25",
+      "goal": "Deutsch-Schularbeit",
+      "text": "Rechtschreibung und Fehler aus dem Probe-Text"
+    },
+    {
+      "d": "2027-01-26",
+      "goal": "Deutsch-Schularbeit",
+      "text": "Kurze Wiederholung"
+    },
+    {
+      "d": "2027-01-28",
+      "goal": "Mathematik-Schularbeit",
+      "text": "Stoff-Überblick, schwierigste Aufgabentypen"
+    },
+    {
+      "d": "2027-01-30",
+      "goal": "Mathematik-Schularbeit",
+      "text": "Probeschularbeit mit Punkten"
+    },
+    {
+      "d": "2027-01-31",
+      "goal": "Mathematik-Schularbeit",
+      "text": "Fehler aus der Probe nachrechnen"
+    },
+    {
+      "d": "2027-02-01",
+      "goal": "Mathematik-Schularbeit",
+      "text": "Drei Aufgaben zum Aufwärmen"
+    }
   ],
   "bring": [
-    {"d": "2026-11-30", "sub": "Biologie", "text": "Blätter-Projekt abgeben"},
-    {"d": "2027-01-13", "sub": "Physik", "text": "Du bist mit dem Experiment dran"}
+    {
+      "d": "2026-11-30",
+      "sub": "Biologie",
+      "text": "Blätter-Projekt abgeben"
+    },
+    {
+      "d": "2027-01-13",
+      "sub": "Physik",
+      "text": "Du bist mit dem Experiment dran"
+    }
   ],
   "free": [
-    {"a": "2026-12-05", "b": "2026-12-08", "t": "Schulfrei"},
-    {"a": "2026-12-14", "b": "2026-12-18", "t": "Wintersportwoche"},
-    {"a": "2026-12-24", "b": "2027-01-06", "t": "Weihnachtsferien"}
+    {
+      "a": "2026-12-05",
+      "b": "2026-12-08",
+      "t": "Schulfrei"
+    },
+    {
+      "a": "2026-12-14",
+      "b": "2026-12-18",
+      "t": "Wintersportwoche"
+    },
+    {
+      "a": "2026-12-24",
+      "b": "2027-01-06",
+      "t": "Weihnachtsferien"
+    }
   ],
   "days": {
-    "2026-11-30": ["Bewegung und Sport", "Geschichte", "Biologie", "Deutsch", "Forscherlabor"],
-    "2026-12-01": ["Musik", "Mathematik", "Digitale Grundbildung", "Englisch", "Geografie", "Geschichte", "Kunst und Gestaltung"],
-    "2026-12-02": ["Bewegung und Sport", "Deutsch", "Mathematik", "Physik", "Religion", "Technik und Design"],
-    "2026-12-03": ["Biologie", "Mathematik", "Deutsch", "Englisch", "Religion"],
-    "2026-12-04": ["Mathematik", "Geografie", "Englisch", "Musik (geändert)"]
-  }
+    "2026-11-30": [
+      "Bewegung und Sport",
+      "Geschichte",
+      "Biologie",
+      "Deutsch",
+      "Forscherlabor"
+    ],
+    "2026-12-01": [
+      "Musik",
+      "Mathematik",
+      "Digitale Grundbildung",
+      "Englisch",
+      "Geografie",
+      "Geschichte",
+      "Kunst und Gestaltung"
+    ],
+    "2026-12-02": [
+      "Bewegung und Sport",
+      "Deutsch",
+      "Mathematik",
+      "Physik",
+      "Religion",
+      "Technik und Design"
+    ],
+    "2026-12-03": [
+      "Biologie",
+      "Mathematik",
+      "Deutsch",
+      "Englisch",
+      "Religion"
+    ],
+    "2026-12-04": [
+      "Mathematik",
+      "Geografie",
+      "Englisch",
+      "Musik (geändert)"
+    ]
+  },
+  "hw": []
 }

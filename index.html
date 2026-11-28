@@ -50,6 +50,11 @@ h2{font-size:22px;margin:28px 0 10px}
 .ex .d{font-family:Fredoka,sans-serif;font-size:20px;color:var(--blue);white-space:nowrap}
 .ex.sa .d{color:var(--red)}
 .ex .n{font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+.hw{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.hw .item{flex-wrap:nowrap}
+.due{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:1px 9px;margin-right:6px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.due.soon{background:var(--red);border-color:var(--red);color:#fff}
+.hwtxt{white-space:pre-line;overflow-wrap:anywhere}
 .free{margin-top:10px;font-size:15px;color:var(--soft)}
 footer{margin-top:26px;font-size:13px;color:var(--soft);text-align:center}
 input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
@@ -59,6 +64,9 @@ input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 </style></head><body>
 <main>
  <section class="top" id="top" aria-live="polite"><div class="hi">Lade deinen Lernplan …</div></section>
+
+ <h2>Hausübungen</h2>
+ <div class="hw" id="hw"></div>
 
  <h2>Heute lerne ich</h2>
  <div class="card" id="today"></div>
@@ -99,6 +107,9 @@ const render=D=>{
   ${n.stoff?`<span class="stoff">Stoff: ${esc(n.stoff)}</span>`:'<span class="stoff">Stoff mit Mama oder Papa klären</span>'}`;
  } else $('top').innerHTML='<div class="lab">Gerade ist keine Prüfung eingetragen.</div>';
 
+ const hw=(D.hw||[]).filter(x=>x.due>=T).sort((a,b)=>a.due<b.due?-1:1);
+ $('hw').innerHTML=hw.length?hw.map((x,i)=>{const k='hw|'+x.due+'|'+x.sub+'|'+x.text,dd=diff(x.due);const lab=dd===0?'heute fällig':dd===1?'bis morgen':'bis '+wd(x.due).slice(0,2)+' '+short(x.due);return `<div class="item${done[k]?' done':''}"><input type="checkbox" id="h${i}" data-k="${esc(k)}"${done[k]?' checked':''}><label for="h${i}"><span class="due${dd<=1?' soon':''}">${esc(lab)}</span><b>${esc(x.sub)}</b><span class="hwtxt" style="display:block">${esc(x.text)}</span></label></div>`}).join(''):'<div class="empty">Keine offenen Hausübungen eingetragen.</div>';
+
  const fr=(D.free||[]).find(f=>T>=f.a&&T<=f.b);
  const todays=D.plan.map((p,i)=>({...p,k:p.d+'|'+p.text})).filter(p=>p.d===T);
  if(todays.length){
@@ -123,7 +134,8 @@ const render=D=>{
  $('foot').textContent='Stand '+short(D.stand)+day(D.stand).getFullYear()+' · wird jeden Sonntag aktualisiert';
 };
 
-$('today').addEventListener('change',ev=>{const k=ev.target.dataset.k;if(!k)return;done[k]=ev.target.checked;save();const it=ev.target.closest('.item');it.classList.toggle('done',ev.target.checked);if(ev.target.checked){it.classList.remove('pop');void it.offsetWidth;it.classList.add('pop')}});
+const onCheck=ev=>{const k=ev.target.dataset.k;if(!k)return;done[k]=ev.target.checked;save();const it=ev.target.closest('.item');it.classList.toggle('done',ev.target.checked);if(ev.target.checked){it.classList.remove('pop');void it.offsetWidth;it.classList.add('pop')}};
+$('today').addEventListener('change',onCheck);$('hw').addEventListener('change',onCheck);
 
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>{$('top').innerHTML='<div class="lab">Der Lernplan konnte gerade nicht geladen werden. Bitte später nochmal öffnen.</div>'});
 }
