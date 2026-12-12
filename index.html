@@ -144,7 +144,7 @@ const render=D=>{
   const drawTT=()=>{
    $('dtabs').innerHTML=TT.map(x=>`<button type="button" role="tab" aria-selected="${x.d===sel}" data-d="${esc(x.d)}">${esc(wd(x.d).slice(0,2))}<small>${esc(short(x.d))}</small></button>`).join('');
    const day1=TT.find(x=>x.d===sel);
-   $('tt').innerHTML=day1.l.map(l=>{const isNow=sel===T&&l.a<=hm&&hm<l.b;const p=l.s==='Mittagspause';return `<div class="les${isNow?' now':''}${p?' pause':''}${l.x==='entfällt'?' off':''}"><div class="tm">${esc(l.a)}<span>bis ${esc(l.b)}</span></div><div><b class="sb">${esc(l.s)}</b>${l.x?`<span class="flag">${esc(l.x)}</span>`:''}<div class="rm">${esc(l.r||'')}${isNow?' · jetzt':''}</div></div></div>`}).join('');
+   $('tt').innerHTML=day1.l.map(l=>{const isNow=sel===T&&l.a<=hm&&hm<l.b;const p=l.s==='Mittagspause';return `<div class="les${isNow?' now':''}${p?' pause':''}${l.x==='entfällt'?' off':''}"><div class="tm">${esc(l.a)}${l.b?`<span>bis ${esc(l.b)}</span>`:''}</div><div><b class="sb">${esc(l.s)}</b>${l.x?`<span class="flag">${esc(l.x)}</span>`:''}<div class="rm">${esc(l.r||'')}${isNow?' · jetzt':''}</div></div></div>`}).join('');
   };
   drawTT();
   $('dtabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sel=b.dataset.d;drawTT();const nb=$('dtabs').querySelector(`[data-d="${sel}"]`);if(nb)nb.focus()});

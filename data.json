@@ -1,19 +1,7 @@
 {
-  "stand": "2026-11-28",
+  "stand": "2026-12-11",
   "hw": [],
   "exams": [
-    {
-      "d": "2026-11-30",
-      "sub": "Geschichte",
-      "kind": "LZK",
-      "stoff": "Hochkulturen & Ägypten"
-    },
-    {
-      "d": "2026-12-11",
-      "sub": "Geografie",
-      "kind": "Test",
-      "stoff": ""
-    },
     {
       "d": "2027-01-15",
       "sub": "Englisch",
@@ -41,263 +29,67 @@
   ],
   "tt": [
     {
-      "d": "2026-11-30",
+      "d": "2026-12-14",
       "l": [
         {
           "a": "08:00",
-          "b": "09:45",
-          "s": "Bewegung und Sport",
-          "r": "Turnsaal LSO1",
-          "x": ""
-        },
-        {
-          "a": "09:55",
-          "b": "10:45",
-          "s": "Geschichte",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "11:00",
-          "b": "11:50",
-          "s": "Biologie",
-          "r": "Biologiesaal",
-          "x": ""
-        },
-        {
-          "a": "11:55",
-          "b": "13:40",
-          "s": "Deutsch",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "14:30",
-          "b": "16:15",
-          "s": "Forscherlabor",
-          "r": "Chemiesaal",
+          "b": "",
+          "s": "Wintersportwoche Obertauern",
+          "r": "Start – alle Stunden entfallen",
           "x": ""
         }
       ]
     },
     {
-      "d": "2026-12-01",
+      "d": "2026-12-15",
       "l": [
         {
-          "a": "08:00",
-          "b": "08:50",
-          "s": "Musik",
-          "r": "Musiksaal",
-          "x": ""
-        },
-        {
-          "a": "08:55",
-          "b": "09:45",
-          "s": "Mathematik",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "09:55",
-          "b": "10:45",
-          "s": "Digitale Grundbildung",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "11:00",
-          "b": "11:50",
-          "s": "Englisch",
-          "r": "115R",
-          "x": ""
-        },
-        {
-          "a": "11:55",
-          "b": "12:45",
-          "s": "Geografie",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "12:50",
-          "b": "13:40",
-          "s": "Geschichte",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "13:40",
-          "b": "14:30",
-          "s": "Mittagspause",
-          "r": "Pausenhalle",
-          "x": ""
-        },
-        {
-          "a": "14:30",
-          "b": "16:15",
-          "s": "Kunst und Gestaltung",
-          "r": "201R",
+          "a": "ganztags",
+          "b": "",
+          "s": "Wintersportwoche Obertauern",
+          "r": "Alle Stunden entfallen",
           "x": ""
         }
       ]
     },
     {
-      "d": "2026-12-02",
+      "d": "2026-12-16",
       "l": [
         {
-          "a": "08:00",
-          "b": "09:45",
-          "s": "Bewegung und Sport",
-          "r": "Turnsaal LSO1",
-          "x": ""
-        },
-        {
-          "a": "09:55",
-          "b": "10:45",
-          "s": "Deutsch",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "11:00",
-          "b": "11:50",
-          "s": "Mathematik",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "11:55",
-          "b": "12:45",
-          "s": "Physik",
-          "r": "Physiksaal",
-          "x": ""
-        },
-        {
-          "a": "12:50",
-          "b": "13:40",
-          "s": "Religion",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "14:30",
-          "b": "16:15",
-          "s": "Technik und Design",
-          "r": "Werkraum 1",
+          "a": "ganztags",
+          "b": "",
+          "s": "Wintersportwoche Obertauern",
+          "r": "Alle Stunden entfallen",
           "x": ""
         }
       ]
     },
     {
-      "d": "2026-12-03",
+      "d": "2026-12-17",
       "l": [
         {
-          "a": "08:00",
-          "b": "08:50",
-          "s": "Biologie",
-          "r": "Biologiesaal",
-          "x": ""
-        },
-        {
-          "a": "08:55",
-          "b": "09:45",
-          "s": "Mathematik",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "09:55",
-          "b": "10:45",
-          "s": "Deutsch",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "11:00",
-          "b": "12:45",
-          "s": "Englisch",
-          "r": "114R",
-          "x": ""
-        },
-        {
-          "a": "12:50",
-          "b": "13:40",
-          "s": "Religion",
-          "r": "201R",
+          "a": "ganztags",
+          "b": "",
+          "s": "Wintersportwoche Obertauern",
+          "r": "Alle Stunden entfallen",
           "x": ""
         }
       ]
     },
     {
-      "d": "2026-12-04",
+      "d": "2026-12-18",
       "l": [
         {
-          "a": "08:00",
-          "b": "08:50",
-          "s": "Mathematik",
-          "r": "201R",
+          "a": "ganztags",
+          "b": "",
+          "s": "Wintersportwoche Obertauern",
+          "r": "Alle Stunden entfallen",
           "x": ""
-        },
-        {
-          "a": "08:55",
-          "b": "09:45",
-          "s": "Geografie",
-          "r": "201R",
-          "x": ""
-        },
-        {
-          "a": "09:55",
-          "b": "10:45",
-          "s": "Englisch",
-          "r": "116R",
-          "x": ""
-        },
-        {
-          "a": "11:00",
-          "b": "11:50",
-          "s": "Musik",
-          "r": "Musiksaal",
-          "x": "geändert"
         }
       ]
     }
   ],
   "plan": [
-    {
-      "d": "2026-11-28",
-      "goal": "Geschichte-LZK",
-      "text": "Hochkulturen & Ägypten im Heft durchgehen und Begriffe erklären (25 min)"
-    },
-    {
-      "d": "2026-11-28",
-      "goal": "Biologie",
-      "text": "Blätter-Projekt fertig machen"
-    },
-    {
-      "d": "2026-11-29",
-      "goal": "Geschichte-LZK",
-      "text": "Kurze Abfrage mit Lernkarten (20 min)"
-    },
-    {
-      "d": "2026-12-02",
-      "goal": "Geografie-Test",
-      "text": "Stoff klären, Fotos machen, erste Einheit"
-    },
-    {
-      "d": "2026-12-05",
-      "goal": "Geografie-Test",
-      "text": "Zweite Einheit mit Übungsfragen"
-    },
-    {
-      "d": "2026-12-07",
-      "goal": "Geografie-Test",
-      "text": "Lernkarten"
-    },
-    {
-      "d": "2026-12-10",
-      "goal": "Geografie-Test",
-      "text": "Kurze Wiederholung, früh schlafen"
-    },
     {
       "d": "2027-01-02",
       "goal": "Englisch-Schularbeit",
@@ -381,22 +173,12 @@
   ],
   "bring": [
     {
-      "d": "2026-11-30",
-      "sub": "Biologie",
-      "text": "Blätter-Projekt abgeben"
-    },
-    {
       "d": "2027-01-13",
       "sub": "Physik",
       "text": "Du bist mit dem Experiment dran"
     }
   ],
   "free": [
-    {
-      "a": "2026-12-05",
-      "b": "2026-12-08",
-      "t": "Schulfrei"
-    },
     {
       "a": "2026-12-14",
       "b": "2026-12-18",
