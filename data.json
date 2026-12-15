@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-14",
+  "stand": "2026-12-15",
   "hw": [],
   "exams": [
     {
@@ -28,18 +28,6 @@
     }
   ],
   "tt": [
-    {
-      "d": "2026-12-14",
-      "l": [
-        {
-          "a": "08:00",
-          "b": "",
-          "s": "Wintersportwoche Obertauern",
-          "r": "Alle Stunden entfallen",
-          "x": ""
-        }
-      ]
-    },
     {
       "d": "2026-12-15",
       "l": [
@@ -84,6 +72,39 @@
           "b": "",
           "s": "Wintersportwoche Obertauern",
           "r": "Alle Stunden entfallen",
+          "x": ""
+        }
+      ]
+    },
+    {
+      "d": "2026-12-21",
+      "l": [
+        {
+          "a": "08:00",
+          "b": "09:45",
+          "s": "Bewegung und Sport",
+          "r": "Turnsaal LSO1",
+          "x": ""
+        },
+        {
+          "a": "09:55",
+          "b": "10:45",
+          "s": "Geschichte",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "11:00",
+          "b": "11:50",
+          "s": "Biologie",
+          "r": "Biologiesaal",
+          "x": ""
+        },
+        {
+          "a": "11:55",
+          "b": "13:40",
+          "s": "Deutsch",
+          "r": "201R",
           "x": ""
         }
       ]
