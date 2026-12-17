@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-16",
+  "stand": "2026-12-17",
   "hw": [],
   "exams": [
     {
@@ -28,18 +28,6 @@
     }
   ],
   "tt": [
-    {
-      "d": "2026-12-16",
-      "l": [
-        {
-          "a": "ganztags",
-          "b": "",
-          "s": "Wintersportwoche Obertauern",
-          "r": "Alle Stunden entfallen",
-          "x": ""
-        }
-      ]
-    },
     {
       "d": "2026-12-17",
       "l": [
@@ -162,6 +150,74 @@
           "s": "Kunst und Gestaltung",
           "r": "201R",
           "x": ""
+        }
+      ]
+    },
+    {
+      "d": "2026-12-23",
+      "l": [
+        {
+          "a": "08:00",
+          "b": "08:50",
+          "s": "Weihnachtsfeier",
+          "r": "Pausenhalle",
+          "x": ""
+        },
+        {
+          "a": "08:00",
+          "b": "08:50",
+          "s": "Bewegung und Sport",
+          "r": "Turnsaal LSO1",
+          "x": "entfällt"
+        },
+        {
+          "a": "08:55",
+          "b": "09:45",
+          "s": "Bewegung und Sport",
+          "r": "Turnsaal LSO1",
+          "x": ""
+        },
+        {
+          "a": "09:55",
+          "b": "10:45",
+          "s": "Deutsch",
+          "r": "201R",
+          "x": ""
+        },
+        {
+          "a": "11:00",
+          "b": "11:50",
+          "s": "Biologie",
+          "r": "201R",
+          "x": "geändert"
+        },
+        {
+          "a": "11:00",
+          "b": "11:50",
+          "s": "Mathematik",
+          "r": "201R",
+          "x": "entfällt"
+        },
+        {
+          "a": "11:55",
+          "b": "12:45",
+          "s": "Physik",
+          "r": "Physiksaal",
+          "x": "entfällt"
+        },
+        {
+          "a": "12:50",
+          "b": "13:40",
+          "s": "Religion",
+          "r": "201R",
+          "x": "entfällt"
+        },
+        {
+          "a": "14:30",
+          "b": "16:15",
+          "s": "Technik und Design",
+          "r": "Werkraum 1",
+          "x": "entfällt"
         }
       ]
     }
